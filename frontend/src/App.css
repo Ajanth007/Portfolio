@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+.scroll-shake {
+  animation: scrollShake 0.35s ease-in-out;
+}
+
+@keyframes scrollShake {
+  0% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-2px) rotate(-0.3deg);
+  }
+  50% {
+    transform: translateX(2px) rotate(0.3deg);
+  }
+  75% {
+    transform: translateX(-1px) rotate(-0.2deg);
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+}
