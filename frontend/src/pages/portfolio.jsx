@@ -11,6 +11,7 @@ import img7 from "../assets/portfolio/portfolioimg7.webp";
 import img8 from "../assets/portfolio/portfolioimg8.webp";
 
 // Project Card Component
+
 function ProjectCard({ item, className = "" }) {
   const dot = useRef(null);
 
@@ -38,16 +39,16 @@ function ProjectCard({ item, className = "" }) {
       {/* Hover Overlay */}
       <div
         className="pointer-events-none absolute inset-0 bg-black/60
-                   opacity-0 group-hover:opacity-100
+                   opacity-100 md:opacity-0 md:group-hover:opacity-100
                    transition-opacity duration-300"
       >
         {/* Cursor Following Circle */}
         <span
           ref={dot}
           aria-hidden="true"
-          className="absolute left-1/2 top-1/2
+          className="hidden md:flex absolute left-1/2 top-1/2
                      -translate-x-1/2 -translate-y-1/2
-                     flex h-[100px] w-[100px]
+                     h-[100px] w-[100px]
                      items-center justify-center
                      rounded-full bg-neutral-800/90
                      text-4xl text-white
@@ -57,8 +58,8 @@ function ProjectCard({ item, className = "" }) {
         </span>
 
         {/* Bottom Content */}
-        <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 px-6 pb-6 text-white">
-          <span className="text-lg uppercase tracking-wider">
+        <div className="absolute inset-x-0 bottom-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6 pb-4 sm:pb-6 text-white">
+          <span className="text-base sm:text-lg uppercase tracking-wider break-words">
             {item.menu}
           </span>
 
@@ -66,7 +67,7 @@ function ProjectCard({ item, className = "" }) {
             href={item.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="pointer-events-auto text-xl font-medium "
+            className="pointer-events-auto text-sm sm:text-base lg:text-xl font-medium break-all hover:underline active:opacity-70 transition-all duration-300"
           >
             {item.link}
           </a>
@@ -125,9 +126,11 @@ const Portfolio = () => {
       {/* Heading */}
       <div>
         <div className="flex flex-col justify-center items-center max-w-3xl mx-auto mt-8 px-4 text-center">
-          <p className="text-xl font-medium mb-3">Portfolio</p>
+          <p className="text-lg sm:text-xl font-medium mb-3">
+            Portfolio
+          </p>
 
-          <h3 className="text-2xl md:text-4xl font-semibold leading-relaxed">
+          <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold leading-relaxed">
             Exploring My Design Portfolio
             <br />
             Creative Solutions
@@ -135,7 +138,7 @@ const Portfolio = () => {
         </div>
       </div>
 
-      <div className="p-6">
+      <div className="p-3 sm:p-4 md:p-6 lg:p-6">
 
         {/* Filter Tabs */}
         <div className="flex flex-wrap justify-center gap-2 mb-8">
@@ -143,11 +146,11 @@ const Portfolio = () => {
             <button
               key={m}
               onClick={() => setActive(m)}
-              className={`px-5 py-2 rounded-full text-base md:text-xl transition-colors duration-300
+              className={`px-4 sm:px-5 py-2 rounded-full text-sm sm:text-base md:text-xl transition-all duration-300 ease-in-out active:scale-95
                 ${
                   active === m
                     ? "bg-black text-white"
-                    : "bg-white text-black hover:bg-neutral-200"
+                    : "bg-white text-black hover:bg-neutral-200 active:bg-neutral-200"
                 }`}
             >
               {m}
@@ -156,7 +159,7 @@ const Portfolio = () => {
         </div>
 
         {/* Bento Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 auto-rows-[220px] grid-flow-dense gap-4 cursor-pointer">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 auto-rows-[200px] sm:auto-rows-[220px] grid-flow-dense gap-3 sm:gap-4 cursor-pointer">
 
           {filtered.map((item, i) => (
             <ProjectCard
