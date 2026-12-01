@@ -9,7 +9,7 @@
 }
 
 .animate-marquee {
-  animation: marquee 54s linear infinite;
+  animation: marquee 10s linear infinite;
 }
 .animatemywork-marquee {
   animation: marquee 30s linear infinite;
