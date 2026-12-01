@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import Image from "../assets/landingpage/img6.png";
+import Image from "../assets/landingpage/img2.jpeg";
 import Imag1 from "../assets/landingpage/img4.jpeg";
 
 import Img1 from "../assets/myworks/img1.webp";
