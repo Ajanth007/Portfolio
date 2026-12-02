@@ -14,20 +14,35 @@ const Navbar = () => {
     { name: "Portfolio", href: "/portfolio" },
     { name: "Services", href: "/services" },
     { name: "Blog", href: "#blog" },
+    { name: "Pricing", href: "#blog" },
   ];
 
   const dropdownLinks = [
-    { name: "Home", href: "/" },
-    { name: "Case Study", href: "#case-study" },
-    { name: "Pricing", href: "#pricing" },
-    { name: "FAQ", href: "#faq" },
-    { name: "404", href: "#404" },
+    {
+      name: "MAIN PAGES",
+      links: [
+        { name: "Home", href: "/" },
+        { name: "About Me", href: "/about" },
+        { name: "Portfolio", href: "/portfolio" },
+        { name: "Services", href: "/services" },
+        { name: "Pricings", href: "#404" },
+      ],
+    },
+    {
+      name: "UTILITY PAGES",
+      links: [
+        { name: "404 NOT FOUND", href: "#" },
+        { name: "LICENCES", href: "#" },
+        { name: "CHALLENGE LOG", href: "#" },
+        { name: "Password", href: "#" },
+      ],
+    },
   ];
 
   return (
     <header className="relative bg-[#f3f3f3] text-[#222222]">
       <nav
-        className="relative mx-auto flex h-[77px] items-center px-5"
+        className="relative mx-auto flex min-h-[77px] w-full max-w-[1600px] items-center justify-between px-4 sm:px-6 lg:px-10 xl:px-14"
         aria-label="Main"
       >
         {/* Logo */}
@@ -35,12 +50,12 @@ const Navbar = () => {
           href="/"
           onClick={closeMenu}
           aria-label="Home"
-          className="flex shrink-0 items-center gap-[14px]"
+          className="flex shrink-0 items-center gap-2 sm:gap-3"
         >
           <svg
             viewBox="0 0 44 44"
             fill="black"
-            className="h-11 w-11 shrink-0"
+            className="h-9 w-9 shrink-0 sm:h-11 sm:w-11"
             aria-hidden="true"
           >
             <circle cx="10" cy="19" r="8" />
@@ -49,7 +64,7 @@ const Navbar = () => {
             <circle cx="12" cy="33" r="4" />
           </svg>
 
-          <span className="text-[28px] font-light italic tracking-[-0.02em]">
+          <span className="text-[23px] font-light italic tracking-[-0.02em] sm:text-[28px]">
             AJANTH
           </span>
         </a>
@@ -60,7 +75,7 @@ const Navbar = () => {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
-          className="ml-auto flex h-[42px] w-[42px] flex-col items-center justify-center gap-[6px] md:hidden"
+          className="flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-[6px] md:hidden"
         >
           <span
             className={`h-[2px] w-6 bg-[#222] transition-all duration-300 ${
@@ -82,23 +97,29 @@ const Navbar = () => {
         {/* Navigation Menu */}
         <div
           className={`
-            absolute left-0 right-0 top-full z-50
-            flex-col items-start gap-5 border-t border-[#ddd]
-            bg-[#f3f3f3] px-5 pb-6 pt-4
-            md:static md:ml-0 md:flex md:flex-1 md:flex-row
-            md:items-center md:gap-0 md:border-0 md:bg-transparent
-            md:p-0
-            ${menuOpen ? "flex" : "hidden md:flex"}
-          `}
+        absolute left-0 right-0 top-full z-50
+        flex-col border-t border-[#ddd]
+        bg-[#f3f3f3] px-5 pb-6 pt-5
+        md:static md:ml-8 md:flex md:flex-1
+        md:flex-row md:items-center md:justify-center
+        
+        md:border-0 md:bg-transparent md:p-0
+        ${menuOpen ? "flex" : "hidden md:flex"}
+      `}
         >
-          {/* Navigation Links */}
-          <ul className="flex w-full flex-col items-start gap-[18px] md:ml-10 md:w-auto md:flex-row md:items-center md:gap-[42px] lg:ml-78">
+          <ul
+            className="
+        flex w-full flex-col items-start gap-5
+        md:w-auto md:flex-row md:items-center
+        md:gap-5 lg:gap-8 xl:gap-10
+      "
+          >
             {navLinks.slice(0, 2).map((link) => (
               <li key={link.name}>
                 <a
                   href={link.href}
                   onClick={closeMenu}
-                  className="text-[17px] font-normal text-[#2b2b2b] transition-opacity hover:opacity-60"
+                  className="whitespace-nowrap text-[16px] lg:text-[17px] text-[#2b2b2b] transition-opacity hover:opacity-60"
                 >
                   {link.name}
                 </a>
@@ -106,62 +127,91 @@ const Navbar = () => {
             ))}
 
             {/* Dropdown */}
-            <li className="relative w-full md:w-auto">
-              <div
-                onMouseEnter={() => setDropdownOpen(true)}
-                onMouseLeave={() => setDropdownOpen(false)}
-                className="relative"
+            <li
+              className="relative w-full md:w-auto"
+              onMouseEnter={() => setDropdownOpen(true)}
+              onMouseLeave={() => setDropdownOpen(false)}
+            >
+              <button
+                type="button"
+                onClick={() => setDropdownOpen(!dropdownOpen)}
+                aria-haspopup="true"
+                aria-expanded={dropdownOpen}
+                className="flex items-center gap-2.5 whitespace-nowrap text-[16px] lg:text-[17px] text-[#2b2b2b] transition-opacity hover:opacity-60"
               >
-                <button
-                  type="button"
-                  aria-haspopup="true"
-                  aria-expanded={dropdownOpen}
-                  className="flex items-center gap-2.5 text-[17px] text-[#2b2b2b] transition-opacity hover:opacity-60"
+                Pages
+                <svg
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className={`h-[14px] w-[14px] transition-transform duration-200 ${
+                    dropdownOpen ? "rotate-180" : ""
+                  }`}
                 >
-                  Pages
-                  <svg
-                    viewBox="0 0 14 14"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className={`h-[14px] w-[14px] transition-transform duration-200 ${
-                      dropdownOpen ? "rotate-180" : ""
-                    }`}
+                  <path d="M2 4.5l5 5 5-5" />
+                </svg>
+              </button>
+
+              {dropdownOpen && (
+                <div
+                  className="
+              absolute left-0 top-full z-50
+              w-[min(92vw,550px)] pt-3
+              md:w-max
+            "
+                >
+                  <div
+                    className="
+                grid grid-cols-1 gap-3
+                rounded-xl border border-[#ddd]
+                bg-white p-3
+                shadow-[0_10px_30px_#0000001a]
+                max-h-[70vh] overflow-y-auto
+                sm:grid-cols-2 sm:gap-5 sm:p-4
+              "
                   >
-                    <path d="M2 4.5l5 5 5-5" />
-                  </svg>
-                </button>
+                    {dropdownLinks.map((section) => (
+                      <div key={section.name} className="min-w-0">
+                        <p
+                          className="
+                      px-3 py-2
+                      text-xl sm:text-[22px] lg:text-[25px]
+                      font-light tracking-wider text-black
+                    "
+                        >
+                          {section.name}
+                        </p>
 
-                {dropdownOpen && (
-                  <div className="absolute left-0 top-full z-50">
-                    {/* Your dropdown menu items */}
+                        <ul>
+                          {section.links.map((link) => (
+                            <li key={link.name}>
+                              <a
+                                href={link.href}
+                                onClick={() => {
+                                  closeMenu();
+                                  setDropdownOpen(false);
+                                }}
+                                className="
+                              block rounded-lg px-3 py-[9px]
+                              text-[14px] sm:text-[15px]
+                              text-[#2b2b2b]
+                              transition-colors
+                              hover:bg-[#e8e8e8]
+                            "
+                              >
+                                {link.name}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
                   </div>
-                )}
-              </div>
-
-              <ul
-                className={`
-                  mt-2 min-w-[180px] rounded-xl bg-white p-1.5
-                  md:absolute md:left-[-16px] md:top-[calc(100%+14px)]
-                  md:z-50 md:mt-0 md:border md:border-[#ddd]
-                  md:shadow-[0_10px_30px_#0000001a]
-                  ${dropdownOpen ? "block" : "hidden"}
-                `}
-              >
-                {dropdownLinks.map((link) => (
-                  <li key={link.name}>
-                    <a
-                      href={link.href}
-                      onClick={closeMenu}
-                      className="block rounded-lg px-3 py-[9px] text-[15px] transition-colors hover:bg-[#e8e8e8]"
-                    >
-                      {link.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+                </div>
+              )}
             </li>
 
             {navLinks.slice(2).map((link) => (
@@ -169,35 +219,41 @@ const Navbar = () => {
                 <a
                   href={link.href}
                   onClick={closeMenu}
-                  className="text-[17px] font-normal text-[#2b2b2b] transition-opacity hover:opacity-60"
+                  className="whitespace-nowrap text-[16px] lg:text-[17px] font-normal text-[#2b2b2b] transition-opacity hover:opacity-60"
                 >
                   {link.name}
                 </a>
               </li>
             ))}
           </ul>
+        </div>
 
-          {/* CTA */}
-          <div className="md:ml-96  ">
-            <a
-              href="/contact"
-              onClick={closeMenu}
-              className="inline-flex items-center gap-2 border-b-[1.5px] border-[#222] pb-[1px] text-[18px] leading-tight transition-opacity hover:opacity-70"
+        {/* Book A Call */}
+        <div className="hidden shrink-0 md:block md:ml-5 lg:ml-8">
+          <a
+            href="/contact"
+            onClick={closeMenu}
+            className="
+          group inline-flex items-center gap-2
+          whitespace-nowrap border-b-[1.5px]
+          border-[#222] pb-[3px]
+          text-[15px] lg:text-[17px] xl:text-[18px]
+          leading-tight transition-opacity hover:opacity-70
+        "
+          >
+            Book A Call
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="mb-0.5 h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
             >
-              Book A Call
-              <svg
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="mb-0.5 h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-              >
-                <path d="M3 13L13 3M5 3h8v8" />
-              </svg>
-            </a>
-          </div>
+              <path d="M3 13L13 3M5 3h8v8" />
+            </svg>
+          </a>
         </div>
       </nav>
     </header>
