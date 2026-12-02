@@ -12,7 +12,7 @@ import Image2 from "../assets/myworks/img2.webp";
 import Image3 from "../assets/myworks/img3.webp";
 import Image4 from "../assets/myworks/img4.webp";
 
-import bookconsultationimage from "../assets/consultation/bookYourConsoltation.webp";
+import bookconsultationimage from "../assets/consultation/bookYourConsultation.webp";
 
 import { Sparkles, Globe, ArrowUpRight } from "lucide-react";
 

@@ -13,8 +13,8 @@ const Navbar = () => {
     { name: "About Me", href: "/about" },
     { name: "Portfolio", href: "/portfolio" },
     { name: "Services", href: "/services" },
-    { name: "Blog", href: "#blog" },
-    { name: "Pricing", href: "#blog" },
+    { name: "Blog", href: "/notfound" },
+    { name: "Pricing", href: "/notfound" },
   ];
 
   const dropdownLinks = [
@@ -25,16 +25,16 @@ const Navbar = () => {
         { name: "About Me", href: "/about" },
         { name: "Portfolio", href: "/portfolio" },
         { name: "Services", href: "/services" },
-        { name: "Pricings", href: "#404" },
+        { name: "Pricings", href: "/notfound" },
       ],
     },
     {
       name: "UTILITY PAGES",
       links: [
-        { name: "404 NOT FOUND", href: "#" },
-        { name: "LICENCES", href: "#" },
-        { name: "CHALLENGE LOG", href: "#" },
-        { name: "Password", href: "#" },
+        { name: "404 NOT FOUND", href: "/notfound" },
+        { name: "LICENCES", href: "/notfound" },
+        { name: "CHALLENGE LOG", href: "/notfound" },
+        { name: "Password", href: "/notfound" },
       ],
     },
   ];
@@ -165,7 +165,7 @@ const Navbar = () => {
                 >
                   <div
                     className="
-                grid grid-cols-1 gap-3
+                grid grid-cols-2 gap-2
                 rounded-xl border border-[#ddd]
                 bg-white p-3
                 shadow-[0_10px_30px_#0000001a]
